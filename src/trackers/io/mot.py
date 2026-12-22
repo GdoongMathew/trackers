@@ -14,9 +14,9 @@ from pathlib import Path
 from typing import TextIO
 
 import numpy as np
+import scipy
 import supervision as sv
 from numpy.typing import NDArray
-from scipy.optimize import linear_sum_assignment
 
 from trackers.eval.box import box_iou
 from trackers.eval.constants import EPS
@@ -387,7 +387,7 @@ def _remove_distractor_matches(
     distractor_iou_matrix = box_iou(all_ground_truth_boxes, tracker_boxes, box_format="xywh")
     distractor_iou_matrix[distractor_iou_matrix < _DISTRACTOR_IOU_THRESHOLD - EPS] = 0
 
-    matched_gt_indices, matched_tracker_indices = linear_sum_assignment(-distractor_iou_matrix)
+    matched_gt_indices, matched_tracker_indices = scipy.optimize.linear_sum_assignment(-distractor_iou_matrix)
 
     actually_matched = distractor_iou_matrix[matched_gt_indices, matched_tracker_indices] > 0 + EPS
     matched_gt_indices = matched_gt_indices[actually_matched]
