@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+import scipy
 
 from trackers.eval.constants import EPS, is_zero_based_contiguous
 
@@ -205,7 +205,7 @@ def compute_hota_metrics(
         score_mat = global_alignment_score[gt_indices[:, np.newaxis], tr_indices[np.newaxis, :]] * similarity
 
         # Hungarian algorithm for optimal assignment (ref: hota.py:88)
-        match_rows, match_cols = linear_sum_assignment(-score_mat)
+        match_rows, match_cols = scipy.optimize.linear_sum_assignment(-score_mat)
 
         # Score the optimal matches against all alpha thresholds at once
         # (ref: hota.py:91-101, vectorized over the alpha dimension). A matched

@@ -8,8 +8,8 @@ import warnings
 from typing import ClassVar, cast
 
 import numpy as np
+import scipy
 import supervision as sv
-from scipy.optimize import linear_sum_assignment
 
 from trackers.core.base import BaseTracker
 from trackers.core.ocsort.tracklet import OCSORTTracklet
@@ -186,7 +186,7 @@ class OCSORTTracker(BaseTracker):
                 cost_matrix = iou_matrix
             else:
                 cost_matrix = iou_matrix + self.direction_consistency_weight * direction_consistency_matrix
-            row_indices, col_indices = linear_sum_assignment(cost_matrix, maximize=True)
+            row_indices, col_indices = scipy.optimize.linear_sum_assignment(cost_matrix, maximize=True)
             for row, col in zip(row_indices, col_indices):
                 if iou_matrix[row, col] >= self.minimum_iou_threshold:
                     matched_indices.append((row, col))

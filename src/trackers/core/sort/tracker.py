@@ -7,9 +7,9 @@
 from typing import ClassVar
 
 import numpy as np
+import scipy
 import supervision as sv
 from deprecate import TargetMode, deprecated
-from scipy.optimize import linear_sum_assignment
 
 from trackers.core.base import BaseTracker
 from trackers.core.sort.tracklet import SORTTracklet
@@ -140,7 +140,7 @@ class SORTTracker(BaseTracker):
             # Note that it uses a a modified Jonker-Volgenant algorithm with no
             # initialization instead of the Hungarian algorithm as mentioned in the
             # SORT paper.
-            row_indices, col_indices = linear_sum_assignment(iou_matrix, maximize=True)
+            row_indices, col_indices = scipy.optimize.linear_sum_assignment(iou_matrix, maximize=True)
             for row, col in zip(row_indices, col_indices):
                 if iou_matrix[row, col] >= self.minimum_iou_threshold:
                     matched_indices.append((row, col))

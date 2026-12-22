@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import cast
 
 import numpy as np
+import scipy
 import supervision as sv
-from scipy.optimize import linear_sum_assignment
 
 from trackers.core.base import BaseTracker
 from trackers.core.botsort.utils import _fuse_score
@@ -1102,7 +1102,7 @@ class McByteTracker(BaseTracker):
         unmatched_detections = set(range(n_detections))
 
         if n_tracks > 0 and n_detections > 0:
-            row_indices, col_indices = linear_sum_assignment(similarity_matrix, maximize=True)
+            row_indices, col_indices = scipy.optimize.linear_sum_assignment(similarity_matrix, maximize=True)
             for row, col in zip(row_indices, col_indices):
                 if similarity_matrix[row, col] >= min_similarity_thresh:
                     matched_indices.append((row, col))

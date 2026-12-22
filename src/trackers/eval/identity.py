@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+import scipy
 
 from trackers.eval.constants import is_zero_based_contiguous
 
@@ -179,7 +179,7 @@ def compute_identity_metrics(
     fp_mat[:num_gt_ids, :num_tracker_ids] -= potential_matches_count
 
     # Hungarian algorithm for optimal assignment (ref: identity.py:80)
-    match_rows, match_cols = linear_sum_assignment(fn_mat + fp_mat)
+    match_rows, match_cols = scipy.optimize.linear_sum_assignment(fn_mat + fp_mat)
 
     # Compute IDTP, IDFN, IDFP (ref: identity.py:83-85)
     idfn = int(fn_mat[match_rows, match_cols].sum())

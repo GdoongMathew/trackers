@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+import scipy
 
 from trackers.eval.constants import EPS, is_zero_based_contiguous
 
@@ -207,7 +207,7 @@ def compute_clear_metrics(
         score_mat[similarity < threshold - EPS] = 0
 
         # Hungarian algorithm for optimal assignment
-        match_rows, match_cols = linear_sum_assignment(-score_mat)
+        match_rows, match_cols = scipy.optimize.linear_sum_assignment(-score_mat)
         match_rows = np.asarray(match_rows)
         match_cols = np.asarray(match_cols)
 
